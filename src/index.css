@@ -8,6 +8,10 @@ body {
     color: white;
 }
 
+body.dark {
+    background-color: #563f81;
+}
+
 .logo {
     color: #4b0082;
 }
