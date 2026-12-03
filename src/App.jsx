@@ -1,3 +1,5 @@
+import React from "react"
+
 const asideStyle = {
     background: "pink",
     width: "calc(30% - 10px)",
@@ -43,4 +45,6 @@ class App extends React.Component {
     }
     inputClick() { console.log("Clicked") }
     mouseOver() { console.log("Mouse Over") }
-} 
+}
+
+export default App;
