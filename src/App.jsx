@@ -1,8 +1,9 @@
 import React from "react"
+import "./App.css"
 
 const asideStyle = {
     background: "pink",
-    width: "calc(30% - 10px)",
+    width: "calc(20% - 10px)",
     marginLeft: "10px",
 }
 
@@ -35,7 +36,7 @@ class Header extends React.Component {
 class App extends React.Component {
     helpText = "Help text"
     render() {
-        return (<div className="name">
+        return (<div className="app">
             <Header title="Шапка сайта" name="" />
             <h1>{this.helpText}</h1>
             <input placeholder={this.helpText}
