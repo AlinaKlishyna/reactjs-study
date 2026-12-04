@@ -1,6 +1,7 @@
 import React from "react"
-import Header from "./components/Header"
-import ModeToggler from "./components/ModeToggler"
+import Header from "./Header"
+import ModeToggler from "./ModeToggler"
+import Greeting from "./Greeting"
 
 const asideStyle = {
     background: "lightpink",
@@ -14,10 +15,13 @@ class App extends React.Component {
         this.state = {
             helpText: "Help text",
             userData: "",
+            word: "Hey",
         }
 
         this.inputClick = this.inputClick.bind(this)
     }
+
+
 
     render() {
         return (
@@ -30,9 +34,24 @@ class App extends React.Component {
                     onClick={this.inputClick} onMouseEnter={this.mouseOver} />
                 <p>{this.state.helpText === "Help text" ? "Yes" : "No"}</p>
                 <ModeToggler />
+
+                <Greeting
+                    word={this.state.word}
+                    onChangeWord={newWord => this.setState({ word: newWord })}
+                />
             </div>
         )
     }
+
+    app() {
+        const [word, setWord] = React.useState('Hey')
+        return (
+            <div>
+                <Header message={word + " World!"} />
+            </div>
+        )
+    }
+
     inputClick() {
         this.setState({ helpText: "Changed" })
         console.log("Clicked")

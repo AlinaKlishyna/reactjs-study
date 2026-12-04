@@ -8,6 +8,7 @@ class Header extends React.Component {
             <div className="header">
                 <header>{this.props.title}</header>
                 <Image image={logo} />
+                <h1>{this.props.message}</h1>
             </div>
         )
     }
