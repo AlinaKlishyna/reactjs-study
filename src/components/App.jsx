@@ -1,7 +1,23 @@
 import React from "react"
+import { useEffect } from "react"
 import Header from "./Header"
 import ModeToggler from "./ModeToggler"
 import Greeting from "./Greeting"
+
+function AppHighlight({ appRef, active }) {
+    useEffect(() => {
+        if (!active) {
+            return
+        }
+
+        const app = appRef.current
+        app.classList.add("highlighted")
+
+        return () => app.classList.remove("highlighted")
+    }, [active, appRef])
+
+    return null
+}
 
 const asideStyle = {
     background: "lightpink",
@@ -16,16 +32,21 @@ class App extends React.Component {
             helpText: "Help text",
             userData: "",
             word: "Hey",
+            isHighlighted: false,
         }
+        this.appRef = React.createRef()
 
         this.inputClick = this.inputClick.bind(this)
     }
 
-
+    componentDidMount() {
+        this.setState({ isHighlighted: true })
+    }
 
     render() {
         return (
-            <div className="app" style={asideStyle}>
+            <div className="app" ref={this.appRef} style={asideStyle}>
+                <AppHighlight appRef={this.appRef} active={this.state.isHighlighted} />
                 <Header title="Шапка сайта" name="" />
                 <h1>{this.state.helpText}</h1>
                 <h2>{this.state.userData}</h2>

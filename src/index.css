@@ -29,6 +29,10 @@ body.dark {
     border-radius: 10px;
 }
 
+.app.highlighted {
+    box-shadow: 0 0 35px 12px rgba(255, 66, 205, 0.5);
+}
+
 .button {
     background-color: #a9377b;
     color: white;
