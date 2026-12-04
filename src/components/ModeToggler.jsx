@@ -1,4 +1,5 @@
 import { useState } from "react"
+import Button from "./Button"
 
 function ModeToggler() {
     const [isDark, setIsDark] = useState(false)
@@ -10,9 +11,9 @@ function ModeToggler() {
     }
 
     return (
-        <button onClick={handleClick}>
+        <Button onClick={handleClick}>
             {isDark ? "Light mode" : "Dark mode"}
-        </button>
+        </Button>
     )
 }
 

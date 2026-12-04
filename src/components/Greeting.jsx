@@ -1,5 +1,6 @@
-import React, { useState } from "react"
+import { useState } from "react"
 import Header from "./Header"
+import Button from "./Button"
 
 function Greeting() {
     const [word, setWord] = useState("Hey")
@@ -7,7 +8,7 @@ function Greeting() {
     return (
         <div>
             <Header message={word + " World!"} />
-            <button onClick={() => setWord("Hello")}>Change greeting</button>
+            <Button onClick={() => setWord("Hello")}>Change greeting</Button>
         </div>
     )
 }
