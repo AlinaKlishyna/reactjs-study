@@ -47,7 +47,7 @@ class App extends React.Component {
         return (
             <div className="app" ref={this.appRef} style={asideStyle}>
                 <AppHighlight appRef={this.appRef} active={this.state.isHighlighted} />
-                <Header title="Шапка сайта" name="" />
+                <Header title="Site Header" name="" />
                 <h1>{this.state.helpText}</h1>
                 <h2>{this.state.userData}</h2>
                 <input placeholder={this.state.helpText}

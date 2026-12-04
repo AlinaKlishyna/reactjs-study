@@ -12,8 +12,29 @@ body.dark {
     background-color: #563f81;
 }
 
-.logo {
-    color: #4b0082;
+.lamp {
+    width: 54px;
+    height: auto;
+}
+
+.lamp-off {
+    width: 48px;
+}
+
+.lamp-on {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 0, 0.8)) drop-shadow(0 0 18px rgba(255, 200, 0, 0.55));
+}
+
+.lamp-button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.lamp-button:focus-visible {
+    outline: 2px solid #4b0082;
+    outline-offset: 4px;
 }
 
 .header {
