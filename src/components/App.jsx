@@ -4,6 +4,8 @@ import Header from "./Header"
 import ModeToggler from "./ModeToggler"
 import Greeting from "./Greeting"
 import InputComponent from "./InputComponent"
+import RegisterForm from "./RegisterForm"
+import TextInputWithFocusButton from "./TextInputFocusButton"
 
 function AppHighlight({ appRef, active }) {
     useEffect(() => {
@@ -75,6 +77,10 @@ class App extends React.Component {
                 />
 
                 <InputComponent />
+
+                <RegisterForm />
+
+                <TextInputWithFocusButton />
             </div>
         )
     }
