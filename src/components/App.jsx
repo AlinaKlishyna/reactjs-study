@@ -3,6 +3,7 @@ import { useEffect } from "react"
 import Header from "./Header"
 import ModeToggler from "./ModeToggler"
 import Greeting from "./Greeting"
+import InputComponent from "./InputComponent"
 
 function AppHighlight({ appRef, active }) {
     useEffect(() => {
@@ -51,20 +52,29 @@ class App extends React.Component {
     render() {
         return (
             <div className="app" ref={this.appRef} style={asideStyle}>
+
                 <AppHighlight appRef={this.appRef} active={this.state.isHighlighted} />
+
                 <Header title="Site Header" name="" />
+
                 <h1>{this.state.helpText}</h1>
+
                 <h2>{this.state.userData}</h2>
+
                 <input placeholder={this.state.helpText}
                     onChange={event => this.setState({ userData: event.target.value })}
                     onClick={this.inputClick} onMouseEnter={this.mouseOver} />
+
                 <p>{this.state.helpText === "Help text" ? "Yes" : "No"}</p>
+
                 <ModeToggler />
 
                 <Greeting
                     word={this.state.word}
                     onChangeWord={newWord => this.setState({ word: newWord })}
                 />
+
+                <InputComponent />
             </div>
         )
     }
