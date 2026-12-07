@@ -8,7 +8,8 @@ function Greeting() {
     return (
         <div>
             <Header message={word + " World!"} />
-            <Button onClick={() => setWord("Hello")}>Change greeting</Button>
+            <Button text="Test Button" />
+            <Button />
         </div>
     )
 }
