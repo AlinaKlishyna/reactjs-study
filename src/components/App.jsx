@@ -6,6 +6,7 @@ import Greeting from "./Greeting"
 import InputComponent from "./InputComponent"
 import RegisterForm from "./RegisterForm"
 import TextInputWithFocusButton from "./TextInputFocusButton"
+import User from "./User"
 
 function AppHighlight({ appRef, active }) {
     useEffect(() => {
@@ -53,7 +54,7 @@ class App extends React.Component {
 
     render() {
         return (
-            <div className="app" ref={this.appRef} style={asideStyle}>
+            <div className="app" ref={this.appRef}>
 
                 <AppHighlight appRef={this.appRef} active={this.state.isHighlighted} />
 
@@ -81,6 +82,12 @@ class App extends React.Component {
                 <RegisterForm />
 
                 <TextInputWithFocusButton />
+
+                <main>
+                    <User />
+                </main>
+
+                <aside style={asideStyle}></aside>
             </div>
         )
     }
