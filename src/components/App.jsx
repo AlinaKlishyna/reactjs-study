@@ -7,6 +7,8 @@ import InputComponent from "./InputComponent"
 import RegisterForm from "./RegisterForm"
 import TextInputWithFocusButton from "./TextInputFocusButton"
 import User from "./User"
+import Fruits from "./Fruit";
+import FruitsCounter from "./FruitCounter";
 
 function AppHighlight({ appRef, active }) {
     useEffect(() => {
@@ -37,6 +39,11 @@ class App extends React.Component {
             userData: "",
             word: "Hey",
             isHighlighted: false,
+            fruits: [
+                { fruitName: 'apple', id: 1 },
+                { fruitName: 'apple', id: 2 },
+                { fruitName: 'plum', id: 3 },
+            ],
         }
         this.appRef = React.createRef()
 
@@ -88,6 +95,12 @@ class App extends React.Component {
                 </main>
 
                 <aside style={asideStyle}></aside>
+
+                <div className="Fruit">
+                    <h1>Where should the state go?</h1>
+                    <Fruits fruits={this.state.fruits} />
+                    <FruitsCounter fruits={this.state.fruits} />
+                </div>
             </div>
         )
     }

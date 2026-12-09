@@ -110,3 +110,9 @@ aside {
 .button:hover {
     background-color: rgb(98, 80, 136);
 }
+
+.Fruit {
+    background-color: #703251a5;
+    padding: 15%;
+    border-radius: 8px;
+}
