@@ -1,15 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
 * {
-    margin: 10;
-    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
+    margin: 0;
+    padding: 40px 20px;
     background-color: thistle;
     color: white;
+    font-family: "Montserrat", sans-serif;
+    transition: background-color 0.3s ease;
 }
 
 body.dark {
     background-color: #563f81;
+}
+
+main {
+    margin-top: 20px;
+    width: 70%;
+    float: left;
+}
+
+main .user {
+    margin-bottom: 16px;
+    background-color: #dd9fe1a5;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+aside {
+    min-height: 60px;
+    border-radius: 8px;
+    margin-top: 20px;
+    float: left;
+    background-color: aqua;
 }
 
 .lamp {
@@ -40,14 +66,29 @@ body.dark {
 .header {
     background-color: rgb(150, 131, 190);
     padding: 20px;
+    border-radius: 8px;
+}
+
+.header img {
+    max-width: 64px;
+    height: auto;
 }
 
 .app {
-    margin: 20px;
-    max-width: 300px;
+    margin: 0 auto;
+    max-width: 720px;
     border: 3px solid rgb(255, 108, 218);
-    padding: 20px;
+    padding: 30px;
     border-radius: 10px;
+    display: flow-root;
+}
+
+.app>* {
+    margin-bottom: 16px;
+}
+
+.app>*:last-child {
+    margin-bottom: 0;
 }
 
 .app.highlighted {

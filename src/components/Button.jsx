@@ -8,7 +8,7 @@ const Button = (props) => {
     }))
 
     return (
-        <button onClick={() => setClick(click + 1)}>{props.text} {click}</button>
+        <button className="button" onClick={() => setClick(click + 1)}>{props.text} {click}</button>
     )
 }
 
