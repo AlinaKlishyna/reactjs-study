@@ -4,11 +4,11 @@ import Header from "./Header"
 import ModeToggler from "./ModeToggler"
 import Greeting from "./Greeting"
 import InputComponent from "./InputComponent"
-import RegisterForm from "./RegisterForm"
 import TextInputWithFocusButton from "./TextInputFocusButton"
-import User from "./User"
+import Users from "./User/Users"
 import Fruits from "./Fruit";
 import FruitsCounter from "./FruitCounter";
+import AddUser from "./User/AddUser"
 
 function AppHighlight({ appRef, active }) {
     useEffect(() => {
@@ -25,12 +25,6 @@ function AppHighlight({ appRef, active }) {
     return null
 }
 
-const asideStyle = {
-    background: "lightpink",
-    width: "calc(20% - 10px)",
-    marginLeft: "10px",
-}
-
 class App extends React.Component {
     constructor(props) {
         super(props)
@@ -44,10 +38,30 @@ class App extends React.Component {
                 { fruitName: 'apple', id: 2 },
                 { fruitName: 'plum', id: 3 },
             ],
+            users: [
+                {
+                    id: 1,
+                    firstname: 'Bob',
+                    lastname: 'Marley',
+                    bio: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit',
+                    age: 40,
+                    isHappy: true
+                },
+                {
+                    id: 2,
+                    firstname: 'John',
+                    lastname: 'Doe',
+                    bio: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit',
+                    age: 22,
+                    isHappy: false
+                }
+            ]
         }
         this.appRef = React.createRef()
 
         this.inputClick = this.inputClick.bind(this)
+
+        this.addUser = this.addUser.bind(this)
     }
 
     componentDidUpdate(prevProp) {
@@ -86,17 +100,19 @@ class App extends React.Component {
 
                 <InputComponent />
 
-                <RegisterForm />
-
                 <TextInputWithFocusButton />
 
-                <main>
-                    <User />
-                </main>
+                <div className="users-section">
+                    <main>
+                        <Users users={this.state.users} />
+                    </main>
 
-                <aside style={asideStyle}></aside>
+                    <aside>
+                        <AddUser onAdd={this.addUser} />
+                    </aside>
+                </div>
 
-                <div className="Fruit">
+                <div className="fruit">
                     <h1>Where should the state go?</h1>
                     <Fruits fruits={this.state.fruits} />
                     <FruitsCounter fruits={this.state.fruits} />
@@ -120,6 +136,13 @@ class App extends React.Component {
     }
 
     mouseOver() { console.log("Mouse Over") }
+
+    addUser(user) {
+        const id = this.state.users.length + 1
+        this.setState({ users: [...this.state.users, { id, ...user }] })
+
+        console.log(user)
+    }
 }
 
 export default App;

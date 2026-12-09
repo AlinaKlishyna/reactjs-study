@@ -17,7 +17,7 @@ export default function RegisterForm() {
     }
 
     return (
-        <>
+        <div className="register-form">
             <label>
                 First name:
                 <input
@@ -40,6 +40,6 @@ export default function RegisterForm() {
                 Email:
                 <input name="email" value={form.email} onChange={handleChange} />
             </label>
-        </>
+        </div>
     );
 }
