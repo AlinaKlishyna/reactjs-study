@@ -17,25 +17,35 @@ body.dark {
     background-color: #563f81;
 }
 
+.users-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
 main {
-    margin-top: 20px;
-    width: 70%;
-    float: left;
+    flex: 1 1 70%;
+    min-width: 0;
 }
 
 main .user {
-    margin-bottom: 16px;
     background-color: #dd9fe1a5;
     padding: 20px;
     border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+main .user:last-child {
+    margin-bottom: 0;
 }
 
 aside {
-    min-height: 60px;
-    border-radius: 8px;
-    margin-top: 20px;
-    float: left;
-    background-color: aqua;
+    flex: 1 1 30%;
+    min-width: 0;
+    padding: 24px;
+    background-color: #efdbf5;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(75, 0, 130, 0.15);
 }
 
 .lamp {
@@ -111,8 +121,143 @@ aside {
     background-color: rgb(98, 80, 136);
 }
 
-.Fruit {
+.fruit {
     background-color: #703251a5;
-    padding: 15%;
+    padding: 20px;
     border-radius: 8px;
+}
+
+main .delete-icon {
+    float: right;
+    color: #ffc9f7;
+    cursor: pointer;
+    transform: scale(2);
+}
+
+main .edit-icon {
+    float: right;
+    margin-right: 25px;
+    color: #ffc9f7;
+    cursor: pointer;
+    transform: scale(2);
+}
+
+main .delete-icon:hover,
+main .edit-icon:hover {
+    opacity: 0.5
+}
+
+.formUser {
+    display: flex;
+    flex-direction: column;
+}
+
+.formUser h3 {
+    margin: 0 0 16px;
+    color: #4b0082;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.formUser input,
+.formUser textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    color: #4b0082;
+    background-color: white;
+    border: 2px solid #e4cdf0;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.formUser textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.formUser input:hover,
+.formUser textarea:hover {
+    border-color: #ba4f9f;
+}
+
+.formUser input:focus-visible,
+.formUser textarea:focus-visible {
+    outline: none;
+    border-color: #4b0082;
+}
+
+.formUser-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: #4b0082;
+    font-weight: 600;
+}
+
+.formUser-checkbox input {
+    width: auto;
+    margin: 0;
+    accent-color: #4b0082;
+}
+
+.formUser button {
+    width: 100%;
+}
+
+.formUser button:hover {
+    transform: scale(1.1);
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background-color: #efdbf5;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(75, 0, 130, 0.15);
+}
+
+.register-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8a4fae;
+}
+
+.register-form input {
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #4b0082;
+    background-color: white;
+    border: none;
+    border-bottom: 2px solid #e4cdf0;
+    border-radius: 4px;
+    padding: 10px 4px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-form input::placeholder {
+    color: #c7a8d9;
+}
+
+.register-form input:hover {
+    border-color: #ba4f9f;
+}
+
+.register-form input:focus-visible {
+    outline: none;
+    border-color: #4b0082;
+    box-shadow: 0 1px 0 0 #4b0082;
 }
