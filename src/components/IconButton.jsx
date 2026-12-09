@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react"
+import React from "react"
 import { IoCloseCircleSharp, IoHammerSharp } from "react-icons/io5"
 
 const ImageButton = (props) => {
     return (
         <div>
-            <IoCloseCircleSharp className="delete-icon" />
+            <IoCloseCircleSharp onClick={() => props.onDelete(props.id)} className="delete-icon" />
             <IoHammerSharp className="edit-icon" />
         </div>
     )
 }
 
-export default ImageButton
+export default ImageButton;

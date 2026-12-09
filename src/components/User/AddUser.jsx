@@ -14,7 +14,7 @@ class AddUser extends React.Component {
 
     render() {
         return (
-            <form className="formUser">
+            <form className="formUser" ref={(el) => this.myForm = el}>
                 <h3>Add user</h3>
                 <input placeholder="Name" onChange={(e) => this.setState({ firstname: e.target.value })} />
                 <input placeholder="First Name" onChange={(e) => this.setState({ lastname: e.target.value })} />
@@ -24,13 +24,16 @@ class AddUser extends React.Component {
                     <input type="checkbox" id="isHappy" onChange={(e) => this.setState({ isHappy: e.target.checked })} />
                     <label htmlFor="isHappy">Is Happy?</label>
                 </div>
-                <button className="button" type="button" onClick={() => this.props.onAdd({
-                    firstname: this.state.firstname,
-                    lastname: this.state.lastname,
-                    bio: this.state.bio,
-                    age: this.state.age,
-                    isHappy: this.state.isHappy,
-                })}>Add</button>
+                <button className="button" type="button" onClick={() => {
+                    this.myForm.reset()
+                    this.props.onAdd({
+                        firstname: this.state.firstname,
+                        lastname: this.state.lastname,
+                        bio: this.state.bio,
+                        age: this.state.age,
+                        isHappy: this.state.isHappy,
+                    })
+                }}>Add</button>
             </form>
         )
     }

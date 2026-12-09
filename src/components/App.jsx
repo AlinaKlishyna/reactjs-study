@@ -62,6 +62,7 @@ class App extends React.Component {
         this.inputClick = this.inputClick.bind(this)
 
         this.addUser = this.addUser.bind(this)
+        this.deleteUser = this.deleteUser.bind(this)
     }
 
     componentDidUpdate(prevProp) {
@@ -104,7 +105,7 @@ class App extends React.Component {
 
                 <div className="users-section">
                     <main>
-                        <Users users={this.state.users} />
+                        <Users users={this.state.users} onDelete={this.deleteUser} />
                     </main>
 
                     <aside>
@@ -142,6 +143,12 @@ class App extends React.Component {
         this.setState({ users: [...this.state.users, { id, ...user }] })
 
         console.log(user)
+    }
+
+    deleteUser(id) {
+        this.setState({
+            users: this.state.users.filter((el) => el.id !== id)
+        })
     }
 }
 
