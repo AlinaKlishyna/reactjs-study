@@ -232,6 +232,60 @@ aside:hover {
     outline-offset: 4px;
 }
 
+.nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 10px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-window);
+    animation: window-in 0.4s ease both;
+}
+
+.nav-bar a {
+    position: relative;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-control);
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-bar a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.nav-bar a:hover {
+    color: white;
+    background-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+.nav-bar a:hover::after {
+    transform: scaleX(1);
+}
+
+.nav-bar a:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
+
 .header {
     background-color: rgb(150, 131, 190);
     padding: 20px;

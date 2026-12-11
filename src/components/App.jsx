@@ -1,6 +1,7 @@
 import React from "react"
 import { useEffect } from "react"
 import Header from "./Header"
+import Nav from "./Nav"
 import ModeToggler from "./ModeToggler"
 import Greeting from "./Greeting"
 import InputComponent from "./InputComponent"
@@ -76,9 +77,11 @@ class App extends React.Component {
 
     render() {
         return (
-            <div className="app" ref={this.appRef}>
+            <div className="app" ref={this.appRef} id="top">
 
                 <AppHighlight appRef={this.appRef} active={this.state.isHighlighted} />
+
+                <Nav />
 
                 <Header title="Site Header" name="" />
 
@@ -103,7 +106,7 @@ class App extends React.Component {
 
                 <TextInputWithFocusButton />
 
-                <div className="users-section">
+                <div className="users-section" id="users-section">
                     <main>
                         <Users users={this.state.users} onDelete={this.deleteUser} />
                     </main>
@@ -113,7 +116,7 @@ class App extends React.Component {
                     </aside>
                 </div>
 
-                <div className="fruit">
+                <div className="fruit" id="fruit-section">
                     <h1>Where should the state go?</h1>
                     <Fruits fruits={this.state.fruits} />
                     <FruitsCounter fruits={this.state.fruits} />
