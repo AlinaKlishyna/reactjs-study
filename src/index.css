@@ -17,13 +17,61 @@
     box-sizing: border-box;
 }
 
+@keyframes window-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 35px 12px rgba(255, 66, 205, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 48px 18px rgba(255, 66, 205, 0.75);
+    }
+}
+
+@keyframes lamp-glow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 8px rgba(255, 255, 0, 0.8)) drop-shadow(0 0 18px rgba(255, 200, 0, 0.55));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 12px rgba(255, 255, 0, 0.95)) drop-shadow(0 0 26px rgba(255, 200, 0, 0.75));
+    }
+}
+
+@keyframes icon-pop {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
 body {
     margin: 0;
     padding: 40px 20px;
     background-color: thistle;
     color: white;
     font-family: "Montserrat", sans-serif;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 body.dark {
@@ -50,6 +98,23 @@ main .user {
     box-shadow: var(--shadow-window);
     border: 1px solid rgba(255, 255, 255, 0.5);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
+    animation: window-in 0.45s ease both;
+}
+
+main .user:nth-of-type(2) {
+    animation-delay: 0.06s;
+}
+
+main .user:nth-of-type(3) {
+    animation-delay: 0.12s;
+}
+
+main .user:nth-of-type(4) {
+    animation-delay: 0.18s;
+}
+
+main .user:nth-of-type(n+5) {
+    animation-delay: 0.24s;
 }
 
 main .user::before {
@@ -93,6 +158,12 @@ aside {
     border-radius: var(--radius-window);
     box-shadow: var(--shadow-window);
     border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: box-shadow 0.25s ease;
+    animation: window-in 0.5s ease 0.1s both;
+}
+
+aside:hover {
+    box-shadow: var(--shadow-window-hover);
 }
 
 .lamp {
@@ -105,7 +176,7 @@ aside {
 }
 
 .lamp-on {
-    filter: drop-shadow(0 0 8px rgba(255, 255, 0, 0.8)) drop-shadow(0 0 18px rgba(255, 200, 0, 0.55));
+    animation: lamp-glow 2.4s ease-in-out infinite;
 }
 
 .lamp-button {
@@ -113,6 +184,15 @@ aside {
     border: 0;
     padding: 0;
     cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.lamp-button:hover {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.lamp-button:active {
+    transform: scale(0.94) rotate(4deg);
 }
 
 .lamp-button:focus-visible {
@@ -125,6 +205,7 @@ aside {
     padding: 20px;
     border-radius: var(--radius-window);
     box-shadow: var(--shadow-window);
+    animation: window-in 0.45s ease both;
 }
 
 .header img {
@@ -142,6 +223,7 @@ aside {
     background: rgba(255, 255, 255, 0.06);
     box-shadow: var(--shadow-window);
     transition: box-shadow 0.3s ease;
+    animation: window-in 0.5s ease both;
 }
 
 .app>* {
@@ -153,10 +235,12 @@ aside {
 }
 
 .app.highlighted {
-    box-shadow: 0 0 35px 12px rgba(255, 66, 205, 0.5);
+    animation: glow-pulse 2.6s ease-in-out infinite;
 }
 
 .button {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
     color: white;
     border: none;
@@ -172,15 +256,29 @@ aside {
     transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
+.button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
+    transform: translateX(-120%);
+    transition: transform 0.5s ease;
+}
+
 .button:hover {
     filter: brightness(1.08);
     box-shadow: 0 6px 18px rgba(75, 0, 130, 0.35);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+}
+
+.button:hover::after {
+    transform: translateX(120%);
 }
 
 .button:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.97);
     box-shadow: 0 2px 6px rgba(75, 0, 130, 0.3);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 .button:focus-visible {
@@ -193,6 +291,7 @@ aside {
     padding: 20px;
     border-radius: var(--radius-window);
     box-shadow: var(--shadow-window);
+    animation: window-in 0.5s ease 0.15s both;
 }
 
 main .delete-icon,
@@ -205,20 +304,33 @@ main .edit-icon {
     padding: 7px;
     border-radius: 50%;
     box-shadow: 0 2px 6px rgba(75, 0, 130, 0.2);
-    transition: transform 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.2s ease, color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    animation: icon-pop 0.3s ease both;
 }
 
 main .edit-icon {
     margin-right: 10px;
 }
 
-main .delete-icon:hover,
+main .delete-icon:hover {
+    color: white;
+    background-color: var(--color-accent);
+    transform: scale(1.15) rotate(90deg);
+    box-shadow: 0 4px 10px rgba(75, 0, 130, 0.3);
+    opacity: 1;
+}
+
 main .edit-icon:hover {
     color: white;
     background-color: var(--color-accent);
-    transform: scale(1.12);
+    transform: scale(1.15) rotate(-18deg);
     box-shadow: 0 4px 10px rgba(75, 0, 130, 0.3);
     opacity: 1;
+}
+
+main .delete-icon:active,
+main .edit-icon:active {
+    transform: scale(0.95);
 }
 
 .formUser {
@@ -246,7 +358,12 @@ main .edit-icon:hover {
     border: 2px solid var(--color-surface-border);
     border-radius: var(--radius-control);
     margin-bottom: 12px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.formUser input:focus-visible,
+.formUser textarea:focus-visible {
+    transform: translateY(-1px);
 }
 
 .formUser textarea {
@@ -279,6 +396,11 @@ main .edit-icon:hover {
     width: auto;
     margin: 0;
     accent-color: #4b0082;
+    transition: transform 0.15s ease;
+}
+
+.formUser-checkbox input:hover {
+    transform: scale(1.15);
 }
 
 .formUser button {
@@ -286,7 +408,11 @@ main .edit-icon:hover {
 }
 
 .formUser button:hover {
-    transform: translateY(-1px) scale(1.02);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.formUser button:active {
+    transform: translateY(0) scale(0.98);
 }
 
 .register-form {
@@ -299,6 +425,7 @@ main .edit-icon:hover {
     box-shadow: var(--shadow-window);
     border: 1px solid rgba(255, 255, 255, 0.5);
     transition: box-shadow 0.25s ease;
+    animation: window-in 0.5s ease 0.05s both;
 }
 
 .register-form:hover {
@@ -326,7 +453,7 @@ main .edit-icon:hover {
     border-bottom: 2px solid var(--color-surface-border);
     border-radius: 4px;
     padding: 10px 4px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
 .register-form input::placeholder {
@@ -341,4 +468,5 @@ main .edit-icon:hover {
     outline: none;
     border-color: var(--color-primary-dark);
     box-shadow: 0 1px 0 0 var(--color-primary-dark);
+    transform: translateX(2px);
 }
