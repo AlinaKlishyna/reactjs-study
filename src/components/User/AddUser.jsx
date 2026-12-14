@@ -1,4 +1,5 @@
 import React from "react";
+import Button from "../Button";
 
 class AddUser extends React.Component {
     constructor(props) {
@@ -24,7 +25,7 @@ class AddUser extends React.Component {
                     <input type="checkbox" id="isHappy" onChange={(e) => this.setState({ isHappy: e.target.checked })} />
                     <label htmlFor="isHappy">Is Happy?</label>
                 </div>
-                <button className="button" type="button" onClick={() => {
+                <Button onClick={() => {
                     this.myForm.reset()
                     this.props.onAdd({
                         firstname: this.state.firstname,
@@ -33,7 +34,7 @@ class AddUser extends React.Component {
                         age: this.state.age,
                         isHappy: this.state.isHappy,
                     })
-                }}>Add</button>
+                }}>Add</Button>
             </form>
         )
     }

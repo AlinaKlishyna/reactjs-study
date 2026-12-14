@@ -46,7 +46,8 @@ class App extends React.Component {
                     lastname: 'Marley',
                     bio: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit',
                     age: 40,
-                    isHappy: true
+                    isHappy: true,
+                    editForm: false
                 },
                 {
                     id: 2,
@@ -54,7 +55,8 @@ class App extends React.Component {
                     lastname: 'Doe',
                     bio: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit',
                     age: 22,
-                    isHappy: false
+                    isHappy: false,
+                    editForm: false
                 }
             ]
         }
@@ -64,6 +66,8 @@ class App extends React.Component {
 
         this.addUser = this.addUser.bind(this)
         this.deleteUser = this.deleteUser.bind(this)
+        this.editUser = this.editUser.bind(this)
+        this.updateUser = this.updateUser.bind(this)
     }
 
     componentDidUpdate(prevProp) {
@@ -78,7 +82,6 @@ class App extends React.Component {
     render() {
         return (
             <div className="app" ref={this.appRef} id="top">
-
                 <AppHighlight appRef={this.appRef} active={this.state.isHighlighted} />
 
                 <Nav />
@@ -108,7 +111,12 @@ class App extends React.Component {
 
                 <div className="users-section" id="users-section">
                     <main>
-                        <Users users={this.state.users} onDelete={this.deleteUser} />
+                        <Users
+                            users={this.state.users}
+                            onDelete={this.deleteUser}
+                            onEdit={this.editUser}
+                            onSave={this.updateUser}
+                        />
                     </main>
 
                     <aside>
@@ -151,6 +159,22 @@ class App extends React.Component {
     deleteUser(id) {
         this.setState({
             users: this.state.users.filter((el) => el.id !== id)
+        })
+    }
+
+    editUser(id) {
+        this.setState({
+            users: this.state.users.map((user) =>
+                user.id === id ? { ...user, editForm: !user.editForm } : user
+            )
+        })
+    }
+
+    updateUser(id, changes) {
+        this.setState({
+            users: this.state.users.map((user) =>
+                user.id === id ? { ...user, ...changes, editForm: false } : user
+            )
         })
     }
 }

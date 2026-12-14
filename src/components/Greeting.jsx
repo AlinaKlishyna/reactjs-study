@@ -1,6 +1,6 @@
 import { useState } from "react"
 import Header from "./Header"
-import Button from "./Button"
+import ButtonCounter from "./ButtonCounter"
 
 function Greeting() {
     const [word, setWord] = useState("Hey")
@@ -8,8 +8,8 @@ function Greeting() {
     return (
         <div>
             <Header message={word + " World!"} />
-            <Button text="Test Button" />
-            <Button />
+            <ButtonCounter text="Test Button" />
+            <ButtonCounter />
         </div>
     )
 }

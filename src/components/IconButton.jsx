@@ -5,7 +5,7 @@ const ImageButton = (props) => {
     return (
         <div>
             <IoCloseCircleSharp onClick={() => props.onDelete(props.id)} className="delete-icon" />
-            <IoHammerSharp className="edit-icon" />
+            <IoHammerSharp className="edit-icon" onClick={() => props.onEdit(props.id)} />
         </div>
     )
 }

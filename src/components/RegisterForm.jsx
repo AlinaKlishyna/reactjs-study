@@ -1,10 +1,11 @@
 import { useState } from "react";
+import Button from "./Button";
 
-export default function RegisterForm() {
+export default function RegisterForm({ user, onSave }) {
     const [form, setForm] = useState({
-        firstName: "Luke",
-        lastName: "Jones",
-        email: "lukeJones@sculpture.com",
+        firstName: user?.firstname ?? "Luke",
+        lastName: user?.lastname ?? "Jones",
+        bio: user?.bio ?? "",
     });
 
     function handleChange(event) {
@@ -13,6 +14,14 @@ export default function RegisterForm() {
         setForm({
             ...form,
             [name]: value,
+        });
+    }
+
+    function handleSave() {
+        onSave({
+            firstname: form.firstName,
+            lastname: form.lastName,
+            bio: form.bio,
         });
     }
 
@@ -37,9 +46,11 @@ export default function RegisterForm() {
             </label>
 
             <label>
-                Email:
-                <input name="email" value={form.email} onChange={handleChange} />
+                Bio:
+                <textarea name="bio" value={form.bio} onChange={handleChange} />
             </label>
+
+            <Button onClick={handleSave}>Save</Button>
         </div>
     );
 }

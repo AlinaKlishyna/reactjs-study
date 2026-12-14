@@ -1,19 +1,9 @@
-import React, { useEffect, useState } from "react"
+import React from "react"
 
-const Button = (props) => {
-    const [click, setClick] = useState(0)
-
-    useEffect((() => {
-        document.title = `You clicked ${click}`
-    }))
-
-    return (
-        <button className="button" onClick={() => setClick(click + 1)}>{props.text} {click}</button>
-    )
-}
-
-Button.defaultProps = {
-    text: "Default"
-}
+const Button = ({ children, type = "button", className = "", ...rest }) => (
+    <button type={type} className={["button", className].filter(Boolean).join(" ")} {...rest}>
+        {children}
+    </button>
+)
 
 export default Button
