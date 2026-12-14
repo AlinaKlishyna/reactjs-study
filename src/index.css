@@ -383,35 +383,33 @@ aside:hover {
 main .delete-icon,
 main .edit-icon {
     float: right;
-    color: var(--color-primary-dark);
-    background-color: white;
+    color: white;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
     cursor: pointer;
-    font-size: 18px;
-    padding: 7px;
+    font-size: 30px;
+    padding: 5px;
     border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(75, 0, 130, 0.2);
-    transition: transform 0.2s ease, color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    box-shadow: 0 2px 15px rgba(75, 0, 130, 0.4);
+    transition: transform 0.2s ease, filter 0.15s ease, box-shadow 0.15s ease;
     animation: icon-pop 0.3s ease both;
 }
 
 main .edit-icon {
-    margin-right: 10px;
+    margin-right: 14px;
+}
+
+main .delete-icon:hover,
+main .edit-icon:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px rgba(75, 0, 130, 0.5);
 }
 
 main .delete-icon:hover {
-    color: white;
-    background-color: var(--color-accent);
     transform: scale(1.15) rotate(90deg);
-    box-shadow: 0 4px 10px rgba(75, 0, 130, 0.3);
-    opacity: 1;
 }
 
 main .edit-icon:hover {
-    color: white;
-    background-color: var(--color-accent);
     transform: scale(1.15) rotate(-18deg);
-    box-shadow: 0 4px 10px rgba(75, 0, 130, 0.3);
-    opacity: 1;
 }
 
 main .delete-icon:active,
