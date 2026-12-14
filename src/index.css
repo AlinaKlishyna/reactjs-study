@@ -182,6 +182,27 @@ main .user b {
     color: var(--color-primary);
 }
 
+.user-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    clear: both;
+}
+
+.user-avatar {
+    width: 124px;
+    height: 124px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(75, 0, 130, 0.3);
+}
+
+.user-info {
+    min-width: 0;
+}
+
 aside {
     flex: 1 1 30%;
     min-width: 0;
@@ -562,4 +583,14 @@ main .edit-icon:active {
     background-size: 100% 2px;
     box-shadow: inset 0 -2px 0 0 transparent;
     transform: translateX(2px);
+}
+
+.register-form-avatar-preview {
+    width: 56px;
+    height: 56px;
+    align-self: center;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(75, 0, 130, 0.3);
 }

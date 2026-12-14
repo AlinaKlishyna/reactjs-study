@@ -14,11 +14,15 @@ class User extends React.Component {
                     id={user.id}
                 />
 
-                <h3>{user.firstname} {user.lastname}</h3>
+                <div className="user-main">
+                    <img className="user-avatar" src={user.avatar} alt={`${user.first_name} ${user.last_name}`} />
 
-                <p>{user.bio}</p>
-
-                <b>{user.isHappy ? 'Happy :D' : 'Not happy :('}</b>
+                    <div className="user-info">
+                        <h3>{user.first_name} {user.last_name}</h3>
+                        <p>{user.email}</p>
+                        <b>{user.isHappy ? 'Happy :D' : 'Not happy :('}</b>
+                    </div>
+                </div>
 
                 {user.editForm && (
                     <RegisterForm

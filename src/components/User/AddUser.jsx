@@ -5,10 +5,9 @@ class AddUser extends React.Component {
     constructor(props) {
         super(props)
         this.state = {
-            firstname: "",
-            lastname: "",
-            bio: "",
-            age: 1,
+            first_name: "",
+            last_name: "",
+            email: "",
             isHappy: false,
         }
     }
@@ -17,10 +16,9 @@ class AddUser extends React.Component {
         return (
             <form className="formUser" ref={(el) => this.myForm = el}>
                 <h3>Add user</h3>
-                <input placeholder="Name" onChange={(e) => this.setState({ firstname: e.target.value })} />
-                <input placeholder="First Name" onChange={(e) => this.setState({ lastname: e.target.value })} />
-                <textarea placeholder="Bio" onChange={(e) => this.setState({ bio: e.target.value })} ></textarea>
-                <input placeholder="Age" onChange={(e) => this.setState({ age: e.target.value })} />
+                <input placeholder="Name" onChange={(e) => this.setState({ first_name: e.target.value })} />
+                <input placeholder="First Name" onChange={(e) => this.setState({ last_name: e.target.value })} />
+                <input type="email" placeholder="Email" onChange={(e) => this.setState({ email: e.target.value })} />
                 <div className="formUser-checkbox">
                     <input type="checkbox" id="isHappy" onChange={(e) => this.setState({ isHappy: e.target.checked })} />
                     <label htmlFor="isHappy">Is Happy?</label>
@@ -28,10 +26,9 @@ class AddUser extends React.Component {
                 <Button onClick={() => {
                     this.myForm.reset()
                     this.props.onAdd({
-                        firstname: this.state.firstname,
-                        lastname: this.state.lastname,
-                        bio: this.state.bio,
-                        age: this.state.age,
+                        first_name: this.state.first_name,
+                        last_name: this.state.last_name,
+                        email: this.state.email,
                         isHappy: this.state.isHappy,
                     })
                 }}>Add</Button>

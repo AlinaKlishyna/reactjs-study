@@ -3,9 +3,10 @@ import Button from "./Button";
 
 export default function RegisterForm({ user, onSave }) {
     const [form, setForm] = useState({
-        firstName: user?.firstname ?? "Luke",
-        lastName: user?.lastname ?? "Jones",
-        bio: user?.bio ?? "",
+        first_name: user?.first_name ?? "Luke",
+        last_name: user?.last_name ?? "Jones",
+        email: user?.email ?? "",
+        avatar: user?.avatar ?? "",
     });
 
     function handleChange(event) {
@@ -19,9 +20,10 @@ export default function RegisterForm({ user, onSave }) {
 
     function handleSave() {
         onSave({
-            firstname: form.firstName,
-            lastname: form.lastName,
-            bio: form.bio,
+            first_name: form.first_name,
+            last_name: form.last_name,
+            email: form.email,
+            avatar: form.avatar,
         });
     }
 
@@ -30,8 +32,8 @@ export default function RegisterForm({ user, onSave }) {
             <label>
                 First name:
                 <input
-                    name="firstName"
-                    value={form.firstName}
+                    name="first_name"
+                    value={form.first_name}
                     onChange={handleChange}
                 />
             </label>
@@ -39,16 +41,25 @@ export default function RegisterForm({ user, onSave }) {
             <label>
                 Last name:
                 <input
-                    name="lastName"
-                    value={form.lastName}
+                    name="last_name"
+                    value={form.last_name}
                     onChange={handleChange}
                 />
             </label>
 
             <label>
-                Bio:
-                <textarea name="bio" value={form.bio} onChange={handleChange} />
+                Email:
+                <input type="email" name="email" value={form.email} onChange={handleChange} />
             </label>
+
+            <label>
+                Avatar URL:
+                <input name="avatar" value={form.avatar} onChange={handleChange} />
+            </label>
+
+            {form.avatar && (
+                <img className="register-form-avatar-preview" src={form.avatar} alt="Avatar preview" />
+            )}
 
             <Button onClick={handleSave}>Save</Button>
         </div>

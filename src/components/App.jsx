@@ -9,6 +9,9 @@ import Users from "./User/Users"
 import Fruits from "./Fruit";
 import FruitsCounter from "./FruitCounter";
 import AddUser from "./User/AddUser"
+import axios from "axios"
+
+const baseUrl = "https://reqres.in/api/users?page=1"
 
 function AppHighlight({ appRef, active }) {
     useEffect(() => {
@@ -28,6 +31,7 @@ function AppHighlight({ appRef, active }) {
 class App extends React.Component {
     constructor(props) {
         super(props)
+
         this.state = {
             helpText: "Help text",
             userData: "",
@@ -37,26 +41,7 @@ class App extends React.Component {
                 { fruitName: 'apple', id: 2 },
                 { fruitName: 'plum', id: 3 },
             ],
-            users: [
-                {
-                    id: 1,
-                    firstname: 'Bob',
-                    lastname: 'Marley',
-                    bio: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit',
-                    age: 40,
-                    isHappy: true,
-                    editForm: false
-                },
-                {
-                    id: 2,
-                    firstname: 'John',
-                    lastname: 'Doe',
-                    bio: 'Lorem ipsum dolor sit amet consectetur, adipisicing elit',
-                    age: 22,
-                    isHappy: false,
-                    editForm: false
-                }
-            ]
+            users: []
         }
         this.appRef = React.createRef()
 
@@ -70,6 +55,10 @@ class App extends React.Component {
 
     componentDidMount() {
         this.setState({ isHighlighted: true })
+
+        axios.get(baseUrl).then((res) => {
+            this.setState({ users: res.data.data })
+        })
     }
 
     render() {
