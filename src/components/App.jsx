@@ -1,5 +1,4 @@
-import React from "react"
-import { useEffect } from "react"
+import React, { useEffect } from "react"
 import Header from "./Header"
 import Nav from "./Nav"
 import ModeToggler from "./ModeToggler"
@@ -32,7 +31,6 @@ class App extends React.Component {
         this.state = {
             helpText: "Help text",
             userData: "",
-            word: "Hey",
             isHighlighted: false,
             fruits: [
                 { fruitName: 'apple', id: 1 },
@@ -70,11 +68,6 @@ class App extends React.Component {
         this.updateUser = this.updateUser.bind(this)
     }
 
-    componentDidUpdate(prevProp) {
-        if (this.state.helpText !== "Help")
-            console.log("Some")
-    }
-
     componentDidMount() {
         this.setState({ isHighlighted: true })
     }
@@ -100,10 +93,7 @@ class App extends React.Component {
 
                 <ModeToggler />
 
-                <Greeting
-                    word={this.state.word}
-                    onChangeWord={newWord => this.setState({ word: newWord })}
-                />
+                <Greeting />
 
                 <InputComponent />
 
@@ -129,15 +119,6 @@ class App extends React.Component {
                     <Fruits fruits={this.state.fruits} />
                     <FruitsCounter fruits={this.state.fruits} />
                 </div>
-            </div>
-        )
-    }
-
-    app() {
-        const [word, setWord] = React.useState('Hey')
-        return (
-            <div>
-                <Header message={word + " World!"} />
             </div>
         )
     }
