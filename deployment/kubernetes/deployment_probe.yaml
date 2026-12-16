@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reactjs-study-probe
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reactjs-study-probe
+  template:
+    metadata:
+      labels:
+        app: reactjs-study-probe
+    spec:
+      containers:
+        - name: my-app
+          image: reactjs-study:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 1
+            periodSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 1
+            periodSeconds: 2
